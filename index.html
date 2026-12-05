@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CETI Helvídio Nunes - Ensino Médio em Tempo Integral | Teresina - PI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ceti: {
+                            navy: '#0B2545',      // Azul Marinho Institucional
+                            blue: '#134074',      // Azul Médio
+                            green: '#15803D',     // Verde Piauí / Educação
+                            greenLight: '#22C55E',
+                            gold: '#F59E0B',      // Amarelo/Dourado Piauí
+                            goldLight: '#FCD34D',
+                            light: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-ceti-gold selection:text-ceti-navy">
+
+    <!-- Notificação Toast Customizada -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Faixa Superior Institucional -->
+    <div class="bg-ceti-navy text-white text-xs py-2 px-4 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-ceti-gold animate-pulse"></span>
+                <span class="font-medium text-slate-200">Rede Estadual de Educação do Piauí (SEDUC-PI) • Teresina - PI</span>
+            </div>
+            <div class="flex items-center gap-4 text-slate-300">
+                <span><i class="fa-solid fa-location-dot text-ceti-gold mr-1"></i> Rua Magalhães Filho, Marquês de Paranaguá</span>
+                <span class="hidden md:inline">|</span>
+                <span class="hidden md:inline"><i class="fa-regular fa-clock text-ceti-gold mr-1"></i> Seg a Sex: 07h às 17h</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Cabeçalho Institucional -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo e Nome da Escola -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-ceti-navy via-ceti-blue to-ceti-green flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-graduation-cap text-2xl text-ceti-gold"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-extrabold text-ceti-navy tracking-tight leading-none">
+                            CETI Helvídio Nunes
+                        </span>
+                        <span class="block text-xs sm:text-sm font-medium text-ceti-green mt-1">
+                            Ensino Médio em Tempo Integral
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#sobre" class="text-sm font-semibold text-slate-600 hover:text-ceti-navy transition-colors">A Escola</a>
+                    <a href="#diferenciais" class="text-sm font-semibold text-slate-600 hover:text-ceti-navy transition-colors">Diferenciais</a>
+                    <a href="#pre-cadastro" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ceti-navy hover:bg-ceti-blue text-white text-sm font-bold transition-all shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-ceti-gold"></i>
+                        Lista de Espera
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl text-ceti-navy hover:bg-slate-100 focus:outline-none" aria-label="Abrir Menu">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#sobre" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">A Escola</a>
+            <a href="#diferenciais" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Diferenciais</a>
+            <a href="#pre-cadastro" class="block px-3 py-2.5 rounded-xl text-base font-bold text-white bg-ceti-navy">
+                <i class="fa-brands fa-whatsapp text-ceti-gold mr-2"></i>Lista de Espera
+            </a>
+        </div>
+    </header>
+
+    <!-- Banner Dinâmico de Status das Inscrições -->
+    <div id="status-banner" class="bg-ceti-blue text-white transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
+            <span id="status-badge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-ceti-gold text-ceti-navy shadow-sm">
+                Pré-Cadastro Aberto
+            </span>
+            <p id="status-text" class="text-sm font-medium">
+                Deixe seu WhatsApp na lista de espera! Avisaremos você assim que o período oficial de matrículas começar.
+            </p>
+        </div>
+    </div>
+
+    <!-- 2. Seção Principal (Hero) -->
+    <section id="sobre" class="relative overflow-hidden bg-gradient-to-br from-ceti-navy via-[#0F3460] to-ceti-green text-white py-16 sm:py-24">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-ceti-gold blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-ceti-greenLight blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Coluna de Texto -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-ceti-goldLight text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-star"></i>
+                        <span>Excelência no Ensino Público de Teresina</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        O seu futuro começa aqui no <span class="text-ceti-gold">CETI Helvídio Nunes</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                        Uma escola acolhedora, inovadora e comprometida com o protagonismo juvenil. Oferecemos Ensino Médio em Tempo Integral com foco no ENEM, tecnologia, esportes e formação cidadã no bairro Marquês de Paranaguá, Zona Norte de Teresina.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#pre-cadastro" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-ceti-gold hover:bg-amber-400 text-ceti-navy font-extrabold text-base shadow-lg shadow-amber-500/25 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Receber Aviso de Inscrição</span>
+                        </a>
+                        <a href="#diferenciais" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-base border border-white/25 backdrop-blur-sm transition-all">
+                            <span>Conhecer a Escola</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores Rápidos -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-ceti-gold">100%</p>
+                            <p class="text-xs text-slate-300">Tempo Integral</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-ceti-gold">+ENEM</p>
+                            <p class="text-xs text-slate-300">Preparação Focada</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-ceti-gold">3 Refeições</p>
+                            <p class="text-xs text-slate-300">Nutrição Diária</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Visual / Card Ilustrativo -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-ceti-green flex items-center justify-center text-white">
+                                    <i class="fa-solid fa-bell"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-sm">Alerta Inteligente de Matrícula</h3>
+                                    <p class="text-xs text-slate-300">Não perca o prazo da SEDUC-PI</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+                                Gratuito
+                            </span>
+                        </div>
+
+                        <!-- Simulação visual da mensagem no celular -->
+                        <div class="bg-[#ECE5DD] text-slate-800 rounded-2xl p-4 shadow-inner space-y-3">
+                            <div class="flex items-center gap-2 pb-2 border-b border-slate-300/80">
+                                <div class="w-8 h-8 rounded-full bg-ceti-navy text-ceti-gold flex items-center justify-center text-xs font-bold">
+                                    HN
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">Secretaria CETI Helvídio Nunes</p>
+                                    <p class="text-[10px] text-emerald-700 font-semibold">Conta Oficial • Online</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-2xl rounded-tl-none p-3.5 shadow-sm text-sm text-slate-800 leading-relaxed relative">
+                                <p>
+                                    "<strong>Olha, tá tendo inscrições, venha participar, venha para a escola CETI Helvídio Nunes!</strong>"
+                                </p>
+                                <span class="block text-[10px] text-slate-400 text-right mt-1">10:00 <i class="fa-solid fa-check-double text-sky-500"></i></span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-300 mt-4 text-center">
+                            Cadastre seu nome e telefone abaixo para entrar na lista de espera de avisos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais da Escola -->
+    <section id="diferenciais" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-ceti-green font-bold text-sm uppercase tracking-wider">Por que escolher nossa escola?</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-ceti-navy mt-2">
+                    Educação pública de qualidade que transforma vidas
+                </h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    No CETI Helvídio Nunes, o estudante é o centro do aprendizado, contando com estrutura completa e equipe dedicada.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-ceti-blue/40 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-ceti-navy flex items-center justify-center text-xl mb-5 group-hover:bg-ceti-navy group-hover:text-ceti-gold transition-colors">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-ceti-navy mb-2">Ensino em Tempo Integral</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Jornada ampliada com acompanhamento pedagógico individualizado, projeto de vida e alimentação balanceada.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-ceti-green/40 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-ceti-green flex items-center justify-center text-xl mb-5 group-hover:bg-ceti-green group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-ceti-navy mb-2">Foco Total no ENEM</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Revisões intensivas, simulados periódicos, oficinas de redação e orientação para ingresso nas universidades.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-amber-400/60 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-5 group-hover:bg-ceti-gold group-hover:text-ceti-navy transition-colors">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-ceti-navy mb-2">Laboratórios Modernos</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Aulas práticas em laboratórios de Ciências, Robótica e Informática para conectar teoria e tecnologia.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-ceti-blue/40 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-ceti-blue flex items-center justify-center text-xl mb-5 group-hover:bg-ceti-blue group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-ceti-navy mb-2">Esporte, Arte e Cultura</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Incentivo às práticas esportivas, jogos escolares, clubes juvenis, música e eventos culturais piauienses.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Formulário de Pré-Cadastro / Lista de Espera -->
+    <section id="pre-cadastro" class="py-16 sm:py-20 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200 grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Lado Esquerdo: Informações -->
+                <div class="lg:col-span-5 bg-ceti-navy text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-ceti-green/30 blur-2xl"></div>
+                    
+                    <div class="relative z-10">
+                        <span class="inline-block px-3 py-1 rounded-full bg-ceti-gold text-ceti-navy text-xs font-extrabold uppercase tracking-wide mb-4">
+                            Lista de Espera de Matrículas
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                            Garanta seu aviso de matrícula!
+                        </h2>
+                        <p class="text-slate-300 text-sm mt-4 leading-relaxed">
+                            Quer estudar no <strong>CETI Helvídio Nunes</strong> ou matricular seu filho(a)? Preencha seus dados ao lado.
+                        </p>
+                        <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                            Assim que as inscrições forem abertas, nossa equipe enviará uma mensagem diretamente no seu WhatsApp chamando você para vir até a escola.
+                        </p>
+                    </div>
+
+                    <div class="relative z-10 mt-8 pt-6 border-t border-white/15 space-y-3 text-xs text-slate-300">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-circle-check text-ceti-gold text-base"></i>
+                            <span>Cadastro rápido em menos de 30 segundos</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-circle-check text-ceti-gold text-base"></i>
+                            <span>Aviso direto no seu WhatsApp</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-circle-check text-ceti-gold text-base"></i>
+                            <span>Ensino 100% gratuito na rede estadual</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lado Direito: Formulário -->
+                <div class="lg:col-span-7 p-8 sm:p-10">
+                    <h3 class="text-xl font-bold text-ceti-navy mb-1">Cadastre-se na Lista de Espera</h3>
+                    <p class="text-sm text-slate-500 mb-6">Informe o nome do estudante (ou responsável) e o WhatsApp com DDD.</p>
+
+                    <form id="cadastro-form" class="space-y-5" novalidate>
+                        <div>
+                            <label for="nome-completo" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Nome Completo <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    id="nome-completo" 
+                                    name="nome"
+                                    placeholder="Ex: Maria Clara Sousa Silva" 
+                                    required
+                                    class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-300 focus:border-ceti-navy focus:ring-2 focus:ring-ceti-navy/20 outline-none transition-all text-slate-800 placeholder:text-slate-400"
+                                >
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="telefone-whatsapp" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Número de Telefone (WhatsApp) <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-ceti-green">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </span>
+                                <input 
+                                    type="tel" 
+                                    id="telefone-whatsapp" 
+                                    name="telefone"
+                                    placeholder="(86) 99999-9999" 
+                                    maxlength="15"
+                                    required
+                                    class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-300 focus:border-ceti-green focus:ring-2 focus:ring-ceti-green/20 outline-none transition-all text-slate-800 placeholder:text-slate-400"
+                                >
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1.5">Digite o DDD + número (ex: 86 para Teresina/Piauí).</p>
+                        </div>
+
+                        <button 
+                            type="submit" 
+                            class="w-full py-4 px-6 rounded-xl bg-ceti-green hover:bg-emerald-700 text-white font-extrabold text-base shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Quero Ser Avisado das Inscrições</span>
+                        </button>
+                    </form>
+
+                    <!-- Feedback visual imediato após envio -->
+                    <div id="form-success-box" class="hidden mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-ceti-green text-xl mt-0.5"></i>
+                        <div class="text-sm">
+                            <p class="font-bold">Cadastro realizado com sucesso!</p>
+                            <p class="text-emerald-700 mt-0.5">
+                                Seus dados foram registrados na lista de espera. Nossa secretaria enviará uma mensagem no seu WhatsApp assim que as inscrições forem abertas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Painel da Secretaria (100% Oculto para visitantes comuns) -->
+    <section id="painel-secretaria" class="hidden py-16 sm:py-24 bg-slate-900 text-white border-t-4 border-ceti-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho do Painel -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ceti-gold/20 text-ceti-gold text-xs font-bold uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Acesso Restrito • Administração</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+                        Painel da Secretaria — Disparo de Avisos
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                        Clique nos links diretos abaixo para abrir imediatamente a conversa no WhatsApp (Web ou Aplicativo) com o número e a mensagem preenchidos.
+                    </p>
+                </div>
+
+                <!-- Controles de Ativação, Próximo da Fila e Logout -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4 shadow-lg">
+                        <div class="flex items-center gap-3">
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="toggle-inscricoes" class="sr-only peer">
+                                <div class="w-14 h-7 bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-ceti-green"></div>
+                            </label>
+                            <div>
+                                <span class="block text-sm font-bold text-white">Período de Inscrições Aberto</span>
+                                <span id="toggle-status-label" class="block text-xs text-amber-400 font-medium">Aguardando ativação</span>
+                            </div>
+                        </div>
+
+                        <!-- Link HTML Nativo Direto para o Próximo da Fila -->
+                        <a 
+                            id="link-proximo-fila"
+                            href="https://api.whatsapp.com/send?phone=5586999138950&text=Olha%2C%20t%C3%A1%20tendo%20inscri%C3%A7%C3%B5es%2C%20venha%20participar%2C%20venha%20para%20a%20escola%20CETI%20Helv%C3%ADdio%20Nunes!"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full sm:w-auto px-5 py-3 rounded-xl bg-ceti-gold hover:bg-amber-400 text-ceti-navy font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2 text-center"
+                        >
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span id="texto-proximo-fila">Enviar para o Próximo da Fila</span>
+                        </a>
+                    </div>
+
+                    <button 
+                        id="btn-logout-admin"
+                        type="button"
+                        class="px-4 py-3 sm:py-4 rounded-2xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                        title="Encerrar sessão administrativa"
+                    >
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Sair</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Prévia Oficial da Mensagem que será enviada -->
+            <div class="mt-8 bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-ceti-greenLight text-xl"></i>
+                        <h3 class="font-bold text-sm uppercase tracking-wider text-slate-300">Mensagem Oficial Configurada para Envio Direto:</h3>
+                    </div>
+                    <button 
+                        id="btn-copiar-mensagem-geral"
+                        type="button"
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-white transition-colors self-start sm:self-auto cursor-pointer"
+                    >
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copiar Texto da Mensagem</span>
+                    </button>
+                </div>
+                <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-4 text-emerald-300 font-medium text-sm sm:text-base">
+                    "<span id="mensagem-oficial-texto">Olha, tá tendo inscrições, venha participar, venha para a escola CETI Helvídio Nunes!</span>"
+                </div>
+            </div>
+
+            <!-- Lista de Pessoas Cadastradas -->
+            <div class="mt-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <h3 class="text-xl font-bold text-white">Interessados na Lista de Espera</h3>
+                        <span id="contador-cadastrados" class="px-3 py-1 rounded-full bg-ceti-blue text-white text-xs font-extrabold">
+                            0 pessoas
+                        </span>
+                        <span id="contador-enviados" class="px-3 py-1 rounded-full bg-emerald-900/80 text-emerald-300 border border-emerald-500/30 text-xs font-extrabold">
+                            0 enviados
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <button 
+                            id="btn-resetar-notificacoes"
+                            type="button"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition-colors cursor-pointer"
+                        >
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Resetar Envios
+                        </button>
+                        <button 
+                            id="btn-copiar-lista-completa"
+                            type="button"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition-colors cursor-pointer"
+                        >
+                            <i class="fa-solid fa-list-check mr-1"></i> Copiar Lista + Mensagem
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid/Tabela Responsiva de Cadastrados -->
+                <div id="lista-cadastrados-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Preenchido via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Login Administrativo -->
+    <div id="modal-login-admin" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button 
+                id="btn-fechar-modal-login"
+                type="button"
+                class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Fechar janela de login"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-ceti-navy text-ceti-gold flex items-center justify-center text-xl mb-4 shadow-md">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-ceti-navy">Área Administrativa</h3>
+            <p class="text-sm text-slate-600 mt-1">
+                Acesso exclusivo para a secretaria e equipe gestora do CETI Helvídio Nunes.
+            </p>
+
+            <form id="form-login-admin" class="mt-6 space-y-4">
+                <div>
+                    <label for="senha-admin-input" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Senha de Acesso
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-key"></i>
+                        </span>
+                        <input 
+                            type="password" 
+                            id="senha-admin-input" 
+                            placeholder="••••••••••••" 
+                            required
+                            autocomplete="current-password"
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-ceti-navy focus:ring-2 focus:ring-ceti-navy/20 outline-none text-slate-800"
+                        >
+                    </div>
+                </div>
+
+                <div id="login-erro-msg" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> Senha incorreta. Tente novamente.
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full py-3.5 px-5 rounded-xl bg-ceti-navy hover:bg-ceti-blue text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <i class="fa-solid fa-right-to-bracket text-ceti-gold"></i>
+                    <span>Entrar no Painel da Secretaria</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rodapé Institucional -->
+    <footer class="bg-ceti-navy text-slate-300 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-ceti-green flex items-center justify-center text-ceti-gold">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="block font-extrabold text-white text-lg">CETI Helvídio Nunes</span>
+                            <span class="block text-xs text-ceti-gold">Teresina - Piauí</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Centro Estadual de Tempo Integral comprometido com o futuro dos jovens piauienses através da educação pública de excelência.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Localização & Horário</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-ceti-gold mt-1"></i>
+                            <span>Rua Magalhães Filho, Bairro Marquês de Paranaguá — Zona Norte, Teresina - PI</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-clock text-ceti-gold"></i>
+                            <span>Segunda a Sexta: 07h00 às 17h00</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Acesso Rápido</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#sobre" class="hover:text-ceti-gold transition-colors">Sobre o CETI</a></li>
+                        <li><a href="#diferenciais" class="hover:text-ceti-gold transition-colors">Nossos Diferenciais</a></li>
+                        <li><a href="#pre-cadastro" class="hover:text-ceti-gold transition-colors">Fazer Pré-Cadastro</a></li>
+                        <li class="pt-2">
+                            <button 
+                                id="btn-abrir-login-footer"
+                                type="button"
+                                class="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-ceti-gold transition-colors cursor-pointer"
+                            >
+                                <i class="fa-solid fa-lock text-[11px]"></i>
+                                <span>Área Administrativa / Secretaria</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 CETI Helvídio Nunes - SEDUC-PI. Todos os direitos reservados.</p>
+                <p>Desenvolvido para facilitar o acesso à educação em Teresina, Piauí.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica Completa da Aplicação -->
+    <script>
+        const MENSAGEM_OFICIAL = "Olha, tá tendo inscrições, venha participar, venha para a escola CETI Helvídio Nunes!";
+        const SENHA_ADMIN_PADRAO = "helvidio2026";
+        const STORAGE_KEY_CADASTROS = "ceti_helvidio_nunes_cadastros_v2";
+        const STORAGE_KEY_STATUS = "ceti_helvidio_nunes_inscricoes_abertas_v2";
+        const SESSION_KEY_ADMIN = "ceti_helvidio_nunes_admin_logado_v2";
+
+        // Lista pré-cadastrada com Samia Clarisse garantida
+        const EXEMPLOS_INICIAIS = [
+            {
+                id: 1,
+                nome: "Samia Clarisse",
+                telefone: "(86) 99913-8950",
+                dataCadastro: "05/12/2026 às 08:30",
+                notificado: false
+            }
+        ];
+
+        let listaCadastrados = [];
+        let inscricoesAbertas = false;
+        let isAdminAutenticado = false;
+
+        // Elementos do DOM
+        const formCadastro = document.getElementById("cadastro-form");
+        const inputNome = document.getElementById("nome-completo");
+        const inputTelefone = document.getElementById("telefone-whatsapp");
+        const formSuccessBox = document.getElementById("form-success-box");
+        
+        const painelSecretaria = document.getElementById("painel-secretaria");
+        const toggleInscricoes = document.getElementById("toggle-inscricoes");
+        const toggleStatusLabel = document.getElementById("toggle-status-label");
+        const linkProximoFila = document.getElementById("link-proximo-fila");
+        const textoProximoFila = document.getElementById("texto-proximo-fila");
+        const btnLogoutAdmin = document.getElementById("btn-logout-admin");
+        
+        // Elementos do Modal de Login
+        const btnAbrirLoginFooter = document.getElementById("btn-abrir-login-footer");
+        const modalLoginAdmin = document.getElementById("modal-login-admin");
+        const btnFecharModalLogin = document.getElementById("btn-fechar-modal-login");
+        const formLoginAdmin = document.getElementById("form-login-admin");
+        const senhaAdminInput = document.getElementById("senha-admin-input");
+        const loginErroMsg = document.getElementById("login-erro-msg");
+
+        const statusBanner = document.getElementById("status-banner");
+        const statusBadge = document.getElementById("status-badge");
+        const statusText = document.getElementById("status-text");
+
+        const listaContainer = document.getElementById("lista-cadastrados-container");
+        const contadorCadastrados = document.getElementById("contador-cadastrados");
+        const contadorEnviados = document.getElementById("contador-enviados");
+        const btnCopiarMensagemGeral = document.getElementById("btn-copiar-mensagem-geral");
+        const btnCopiarListaCompleta = document.getElementById("btn-copiar-lista-completa");
+        const btnResetarNotificacoes = document.getElementById("btn-resetar-notificacoes");
+
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        // Toast Notification
+        function mostrarNotificacao(mensagem, tipo = "sucesso") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            
+            const cores = {
+                sucesso: "bg-ceti-green text-white border-emerald-400",
+                aviso: "bg-ceti-gold text-ceti-navy border-amber-300",
+                erro: "bg-red-600 text-white border-red-400",
+                info: "bg-ceti-navy text-white border-blue-400"
+            };
+
+            const icones = {
+                sucesso: "fa-circle-check",
+                aviso: "fa-bullhorn",
+                erro: "fa-circle-exclamation",
+                info: "fa-circle-info"
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-2xl border text-sm font-bold transform transition-all duration-300 translate-y-4 opacity-0 ${cores[tipo] || cores.info}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icones[tipo] || icones.info} text-lg"></i>
+                <span>${mensagem}</span>
+            `;
+
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-y-4", "opacity-0");
+            });
+
+            setTimeout(() => {
+                toast.classList.add("translate-y-4", "opacity-0");
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Cópia segura compatível com iFrames e navegação local
+        function copiarParaAreaTransferencia(texto, mensagemSucesso = "Texto copiado com sucesso!") {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(texto).then(() => {
+                    mostrarNotificacao(mensagemSucesso, "sucesso");
+                }).catch(() => {
+                    fallbackCopiarTexto(texto, mensagemSucesso);
+                });
+            } else {
+                fallbackCopiarTexto(texto, mensagemSucesso);
+            }
+        }
+
+        function fallbackCopiarTexto(texto, mensagemSucesso) {
+            const textArea = document.createElement("textarea");
+            textArea.value = texto;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const ok = document.execCommand("copy");
+                if (ok) {
+                    mostrarNotificacao(mensagemSucesso, "sucesso");
+                } else {
+                    mostrarNotificacao("Não foi possível copiar automaticamente.", "erro");
+                }
+            } catch (err) {
+                mostrarNotificacao("Erro ao copiar texto.", "erro");
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        // Máscara de Telefone: (86) 9XXXX-XXXX
+        function aplicarMascaraTelefone(valor) {
+            let numeros = valor.replace(/\D/g, "");
+            if (numeros.length > 11) numeros = numeros.slice(0, 11);
+
+            if (numeros.length === 0) return "";
+            if (numeros.length <= 2) return `(${numeros}`;
+            if (numeros.length <= 6) return `(${numeros.slice(0, 2)}) ${numeros.slice(2)}`;
+            if (numeros.length <= 10) {
+                return `(${numeros.slice(0, 2)}) ${numeros.slice(2, 6)}-${numeros.slice(6)}`;
+            }
+            return `(${numeros.slice(0, 2)}) ${numeros.slice(2, 7)}-${numeros.slice(7)}`;
+        }
+
+        // Formata número limpo com DDI 55
+        function formatarNumeroDDI(telefoneFormatado) {
+            const apenasNumeros = telefoneFormatado.replace(/\D/g, "");
+            return apenasNumeros.startsWith("55") ? apenasNumeros : `55${apenasNumeros}`;
+        }
+
+        // Gera URL Web/API oficial
+        function gerarUrlWhatsAppWeb(telefoneFormatado) {
+            const numeroComDDI = formatarNumeroDDI(telefoneFormatado);
+            const textoCodificado = encodeURIComponent(MENSAGEM_OFICIAL);
+            return `https://api.whatsapp.com/send?phone=${numeroComDDI}&text=${textoCodificado}`;
+        }
+
+        // Gera URL direta para o App WhatsApp
+        function gerarUrlWhatsAppApp(telefoneFormatado) {
+            const numeroComDDI = formatarNumeroDDI(telefoneFormatado);
+            const textoCodificado = encodeURIComponent(MENSAGEM_OFICIAL);
+            return `whatsapp://send?phone=${numeroComDDI}&text=${textoCodificado}`;
+        }
+
+        // Atualiza o botão principal "Enviar para o Próximo da Fila" em tempo real
+        function atualizarBotaoProximoFila() {
+            if (listaCadastrados.length === 0) {
+                linkProximoFila.href = "#lista-cadastrados-container";
+                linkProximoFila.removeAttribute("target");
+                textoProximoFila.textContent = "Lista Vazia";
+                return;
+            }
+
+            const proximo = listaCadastrados.find(p => !p.notificado) || listaCadastrados[0];
+            linkProximoFila.href = gerarUrlWhatsAppWeb(proximo.telefone);
+            linkProximoFila.setAttribute("target", "_blank");
+            linkProximoFila.setAttribute("rel", "noopener noreferrer");
+            linkProximoFila.dataset.proximoId = proximo.id;
+            
+            const primeiroNome = proximo.nome.split(" ")[0];
+            textoProximoFila.textContent = `Enviar para Próximo (${primeiroNome})`;
+        }
+
+        // Gerenciamento de Autenticação da Secretaria
+        function atualizarVisibilidadeAdmin() {
+            if (isAdminAutenticado) {
+                painelSecretaria.classList.remove("hidden");
+                btnAbrirLoginFooter.innerHTML = `<i class="fa-solid fa-unlock text-ceti-gold text-[11px]"></i><span>Painel da Secretaria (Ativo)</span>`;
+            } else {
+                painelSecretaria.classList.add("hidden");
+                btnAbrirLoginFooter.innerHTML = `<i class="fa-solid fa-lock text-[11px]"></i><span>Área Administrativa / Secretaria</span>`;
+            }
+        }
+
+        function abrirModalLogin() {
+            if (isAdminAutenticado) {
+                painelSecretaria.scrollIntoView({ behavior: "smooth" });
+                return;
+            }
+            loginErroMsg.classList.add("hidden");
+            senhaAdminInput.value = "";
+            modalLoginAdmin.classList.remove("hidden");
+            setTimeout(() => senhaAdminInput.focus(), 100);
+        }
+
+        function fecharModalLogin() {
+            modalLoginAdmin.classList.add("hidden");
+        }
+
+        // Carrega dados e garante Samia Clarisse na lista
+        function carregarDados() {
+            try {
+                const salvos = localStorage.getItem(STORAGE_KEY_CADASTROS);
+                if (salvos) {
+                    listaCadastrados = JSON.parse(salvos);
+                } else {
+                    listaCadastrados = [];
+                }
+
+                // Garante que Samia Clarisse (86 99913-8950) esteja sempre cadastrada
+                const existeSamia = listaCadastrados.some(
+                    item => item.telefone && item.telefone.replace(/\D/g, "").endsWith("86999138950")
+                );
+                if (!existeSamia || listaCadastrados.length === 0) {
+                    listaCadastrados.unshift({
+                        id: 1,
+                        nome: "Samia Clarisse",
+                        telefone: "(86) 99913-8950",
+                        dataCadastro: "05/12/2026 às 08:30",
+                        notificado: false
+                    });
+                    salvarCadastros();
+                }
+
+                const statusSalvo = localStorage.getItem(STORAGE_KEY_STATUS);
+                inscricoesAbertas = statusSalvo === "true";
+
+                const sessaoAdmin = sessionStorage.getItem(SESSION_KEY_ADMIN);
+                isAdminAutenticado = sessaoAdmin === "true";
+            } catch (e) {
+                listaCadastrados = [...EXEMPLOS_INICIAIS];
+                inscricoesAbertas = false;
+                isAdminAutenticado = false;
+            }
+        }
+
+        function salvarCadastros() {
+            try {
+                localStorage.setItem(STORAGE_KEY_CADASTROS, JSON.stringify(listaCadastrados));
+            } catch (e) {
+                console.error("Erro ao salvar no localStorage:", e);
+            }
+        }
+
+        function salvarStatusInscricoes() {
+            try {
+                localStorage.setItem(STORAGE_KEY_STATUS, String(inscricoesAbertas));
+            } catch (e) {
+                console.error("Erro ao salvar status:", e);
+            }
+        }
+
+        function atualizarInterfaceStatus() {
+            toggleInscricoes.checked = inscricoesAbertas;
+
+            if (inscricoesAbertas) {
+                statusBanner.classList.remove("bg-ceti-blue");
+                statusBanner.classList.add("bg-ceti-green");
+                statusBadge.textContent = "INSCRIÇÕES ABERTAS AGORA!";
+                statusBadge.classList.remove("bg-ceti-gold", "text-ceti-navy");
+                statusBadge.classList.add("bg-white", "text-ceti-green");
+                statusText.textContent = "Olha, tá tendo inscrições! Venha participar, venha para a escola CETI Helvídio Nunes!";
+
+                toggleStatusLabel.textContent = "ATIVO — Inscrições Abertas";
+                toggleStatusLabel.classList.remove("text-amber-400");
+                toggleStatusLabel.classList.add("text-emerald-400");
+            } else {
+                statusBanner.classList.remove("bg-ceti-green");
+                statusBanner.classList.add("bg-ceti-blue");
+                statusBadge.textContent = "Pré-Cadastro Aberto";
+                statusBadge.classList.remove("bg-white", "text-ceti-green");
+                statusBadge.classList.add("bg-ceti-gold", "text-ceti-navy");
+                statusText.textContent = "Deixe seu WhatsApp na lista de espera! Avisaremos você assim que o período oficial de matrículas começar.";
+
+                toggleStatusLabel.textContent = "Aguardando ativação";
+                toggleStatusLabel.classList.remove("text-emerald-400");
+                toggleStatusLabel.classList.add("text-amber-400");
+            }
+
+            renderizarListaCadastrados();
+        }
+
+        // Renderiza os cards com tags nativas <a> para WhatsApp Web/API e App
+        function renderizarListaCadastrados() {
+            const total = listaCadastrados.length;
+            const totalEnviados = listaCadastrados.filter(p => p.notificado).length;
+
+            contadorCadastrados.textContent = `${total} ${total === 1 ? "pessoa" : "pessoas"}`;
+            contadorEnviados.textContent = `${totalEnviados} ${totalEnviados === 1 ? "enviado" : "enviados"}`;
+
+            atualizarBotaoProximoFila();
+
+            if (total === 0) {
+                listaContainer.innerHTML = `
+                    <div class="col-span-full bg-slate-800/50 border border-dashed border-slate-700 rounded-2xl p-10 text-center">
+                        <p class="text-slate-300 font-semibold">Nenhuma pessoa cadastrada na lista ainda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listaContainer.innerHTML = listaCadastrados.map((pessoa) => {
+                const urlWeb = gerarUrlWhatsAppWeb(pessoa.telefone);
+                const urlApp = gerarUrlWhatsAppApp(pessoa.telefone);
+                const nomeEscapado = pessoa.nome.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+                return `
+                    <div class="bg-slate-800 border ${pessoa.notificado ? "border-emerald-500/70 bg-slate-800/95" : "border-slate-700 hover:border-slate-600"} rounded-2xl p-5 flex flex-col justify-between transition-all shadow-lg">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full ${pessoa.notificado ? "bg-ceti-green text-white" : "bg-ceti-navy text-ceti-gold"} border border-slate-600 flex items-center justify-center font-extrabold text-sm shrink-0">
+                                        ${pessoa.notificado ? '<i class="fa-solid fa-check"></i>' : pessoa.nome.charAt(0).toUpperCase()}
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <h4 class="font-bold text-white text-base leading-snug">${pessoa.nome}</h4>
+                                            ${pessoa.notificado ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase">Enviado</span>' : '<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold uppercase">Aguardando</span>'}
+                                        </div>
+                                        <p class="text-emerald-400 font-semibold text-sm flex items-center gap-1.5 mt-0.5">
+                                            <i class="fa-brands fa-whatsapp"></i>
+                                            <span>${pessoa.telefone}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <button 
+                                    type="button"
+                                    onclick="removerCadastro(${pessoa.id})"
+                                    title="Remover da lista"
+                                    class="text-slate-500 hover:text-red-400 p-1.5 rounded-lg hover:bg-slate-700/60 transition-colors cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+
+                            <p class="text-[11px] text-slate-400 mt-3">
+                                <i class="fa-regular fa-calendar mr-1"></i> Cadastrado em: ${pessoa.dataCadastro}
+                            </p>
+
+                            <div class="mt-3 p-3 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-slate-300">
+                                <span class="block text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-1">Mensagem no WhatsApp:</span>
+                                "${MENSAGEM_OFICIAL}"
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-700/80 space-y-2">
+                            <!-- Link HTML Nativo Principal (api.whatsapp.com) -->
+                            <a 
+                                href="${urlWeb}" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                onclick="marcarComoEnviado(${pessoa.id}); return true;"
+                                class="w-full py-2.5 px-3 rounded-xl ${pessoa.notificado ? "bg-emerald-700 hover:bg-emerald-600" : "bg-ceti-green hover:bg-emerald-500"} text-white font-bold text-xs text-center transition-all flex items-center justify-center gap-2 shadow-md"
+                            >
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>${pessoa.notificado ? "Aviso Enviado • Abrir Novamente" : "Abrir WhatsApp Web / Navegador"}</span>
+                            </a>
+
+                            <div class="flex items-center gap-2">
+                                <!-- Link Alternativo para App Instalado (whatsapp://) -->
+                                <a 
+                                    href="${urlApp}"
+                                    onclick="marcarComoEnviado(${pessoa.id}); return true;"
+                                    class="flex-1 py-2 px-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-emerald-300 font-semibold text-[11px] text-center transition-colors flex items-center justify-center gap-1.5"
+                                    title="Abrir diretamente no aplicativo WhatsApp instalado no aparelho"
+                                >
+                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                    <span>Abrir no App</span>
+                                </a>
+
+                                <!-- Botão Copiar Mensagem -->
+                                <button 
+                                    type="button"
+                                    onclick="copiarMensagemIndividual('${nomeEscapado}')"
+                                    class="flex-1 py-2 px-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold text-[11px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                                >
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Copiar Mensagem</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Marca o contato como enviado sem interromper a navegação do link <a>
+        window.marcarComoEnviado = function(id) {
+            if (!inscricoesAbertas) {
+                inscricoesAbertas = true;
+                salvarStatusInscricoes();
+            }
+            const idx = listaCadastrados.findIndex(item => item.id === id);
+            if (idx !== -1) {
+                listaCadastrados[idx].notificado = true;
+                salvarCadastros();
+                setTimeout(() => {
+                    atualizarInterfaceStatus();
+                    mostrarNotificacao(`WhatsApp aberto para ${listaCadastrados[idx].nome}!`, "sucesso");
+                }, 150);
+            }
+            return true;
+        };
+
+        window.removerCadastro = function(id) {
+            listaCadastrados = listaCadastrados.filter(item => item.id !== id);
+            salvarCadastros();
+            renderizarListaCadastrados();
+            mostrarNotificacao("Contato removido da lista.", "info");
+        };
+
+        window.copiarMensagemIndividual = function(nome) {
+            copiarParaAreaTransferencia(MENSAGEM_OFICIAL, `Mensagem copiada para ${nome.split(" ")[0]}!`);
+        };
+
+        // Clique no link principal "Enviar para o Próximo da Fila"
+        linkProximoFila.addEventListener("click", function() {
+            const proximoId = Number(this.dataset.proximoId);
+            if (proximoId) {
+                window.marcarComoEnviado(proximoId);
+            }
+        });
+
+        // Event Listeners de Login / Logout
+        btnAbrirLoginFooter.addEventListener("click", abrirModalLogin);
+        btnFecharModalLogin.addEventListener("click", fecharModalLogin);
+
+        modalLoginAdmin.addEventListener("click", (e) => {
+            if (e.target === modalLoginAdmin) {
+                fecharModalLogin();
+            }
+        });
+
+        formLoginAdmin.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const senhaDigitada = senhaAdminInput.value.trim();
+
+            if (senhaDigitada === SENHA_ADMIN_PADRAO) {
+                isAdminAutenticado = true;
+                try {
+                    sessionStorage.setItem(SESSION_KEY_ADMIN, "true");
+                } catch (err) {}
+                fecharModalLogin();
+                atualizarVisibilidadeAdmin();
+                mostrarNotificacao("Acesso autorizado ao Painel da Secretaria!", "sucesso");
+                setTimeout(() => {
+                    painelSecretaria.scrollIntoView({ behavior: "smooth" });
+                }, 150);
+            } else {
+                loginErroMsg.classList.remove("hidden");
+                senhaAdminInput.focus();
+            }
+        });
+
+        btnLogoutAdmin.addEventListener("click", () => {
+            isAdminAutenticado = false;
+            try {
+                sessionStorage.removeItem(SESSION_KEY_ADMIN);
+            } catch (err) {}
+            atualizarVisibilidadeAdmin();
+            mostrarNotificacao("Sessão administrativa encerrada.", "info");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Event Listeners do Formulário Público
+        inputTelefone.addEventListener("input", (e) => {
+            e.target.value = aplicarMascaraTelefone(e.target.value);
+        });
+
+        formCadastro.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const nome = inputNome.value.trim();
+            const telefone = inputTelefone.value.trim();
+            const digitosTelefone = telefone.replace(/\D/g, "");
+
+            if (nome.length < 3) {
+                mostrarNotificacao("Por favor, digite seu nome completo.", "erro");
+                inputNome.focus();
+                return;
+            }
+
+            if (digitosTelefone.length < 10) {
+                mostrarNotificacao("Digite um número de WhatsApp válido com DDD (ex: 86 99999-9999).", "erro");
+                inputTelefone.focus();
+                return;
+            }
+
+            const agora = new Date();
+            const dataFormatada = agora.toLocaleDateString("pt-BR") + " às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+            const novoCadastro = {
+                id: Date.now(),
+                nome: nome,
+                telefone: telefone,
+                dataCadastro: dataFormatada,
+                notificado: false
+            };
+
+            listaCadastrados.push(novoCadastro);
+            salvarCadastros();
+            renderizarListaCadastrados();
+
+            formCadastro.reset();
+            formSuccessBox.classList.remove("hidden");
+            mostrarNotificacao("Cadastro realizado! Você entrou na lista de espera.", "sucesso");
+
+            setTimeout(() => {
+                formSuccessBox.classList.add("hidden");
+            }, 7000);
+        });
+
+        // Controles do Painel da Secretaria
+        toggleInscricoes.addEventListener("change", (e) => {
+            inscricoesAbertas = e.target.checked;
+            salvarStatusInscricoes();
+            atualizarInterfaceStatus();
+
+            if (inscricoesAbertas) {
+                mostrarNotificacao("Período de Inscrições ATIVADO!", "aviso");
+            } else {
+                mostrarNotificacao("Período de inscrições pausado (Modo Lista de Espera).", "info");
+            }
+        });
+
+        btnCopiarMensagemGeral.addEventListener("click", () => {
+            copiarParaAreaTransferencia(MENSAGEM_OFICIAL, "Mensagem oficial copiada!");
+        });
+
+        btnCopiarListaCompleta.addEventListener("click", () => {
+            if (listaCadastrados.length === 0) return;
+
+            const resumo = listaCadastrados.map((p, index) => {
+                return `${index + 1}. ${p.nome} - ${p.telefone}\nMensagem: "${MENSAGEM_OFICIAL}"`;
+            }).join("\n\n");
+
+            copiarParaAreaTransferencia(resumo, "Lista completa e mensagens copiadas!");
+        });
+
+        btnResetarNotificacoes.addEventListener("click", () => {
+            listaCadastrados = listaCadastrados.map(p => ({ ...p, notificado: false }));
+            salvarCadastros();
+            renderizarListaCadastrados();
+            mostrarNotificacao("Status de envios resetado!", "info");
+        });
+
+        // Menu Mobile Toggle
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        mobileMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+            });
+        });
+
+        // Inicialização ao carregar a página
+        window.addEventListener("DOMContentLoaded", () => {
+            carregarDados();
+            atualizarVisibilidadeAdmin();
+            atualizarInterfaceStatus();
+        });
+    </script>
+</body>
+</html>
